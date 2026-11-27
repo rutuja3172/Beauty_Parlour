@@ -1,0 +1,128 @@
+{% include 'parlour/header.html' %}
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Static Page</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Static Update</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form onsubmit=" return validate()">
+                <div class="card-body">
+                    
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Makeup Over Done:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                      <input type="text" name="pass" class="form-control" id="pass" placeholder="Enter Number Makeup Over Done" onkeypress="return onlyNumberKey(event)">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Procedure:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Headding" pattern="[a-zA-Z ]+" required> -->
+                         <!-- <input type="text" id="name"class="form-control"placeholder="Enter Headding"> -->
+                         <input type="text" name="fnm" class="form-control" id="fnm" placeholder="Enter Number Procedure " onkeypress="return onlyNumberKey(event)">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail1">Happy Client:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Headding" pattern="[a-zA-Z ]+" required> -->
+                         <!-- <input type="text" id="name"class="form-control"placeholder="Enter Headding"> -->
+                         <input type="text" name="hap" class="form-control" id="hap" placeholder="Enter Number Happy Client " onkeypress="return onlyNumberKey(event)">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail1">Skin Treatment:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Headding" pattern="[a-zA-Z ]+" required> -->
+                         <!-- <input type="text" id="name"class="form-control"placeholder="Enter Headding"> -->
+                         <input type="text" name="sk" class="form-control" id="sk" placeholder="Enter Number Skin Treatment " onkeypress="return onlyNumberKey(event)">
+                      </div>
+            </div>
+                <!-- /.card-body -->
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+              </form>
+            </div>
+          </div>
+            <!--/.col (left) -->
+            <!-- right column -->
+            <div class="col-md-6">
+              <div class="form-group">
+                </div>
+            </div>
+              
+        </div>
+           
+      </div>
+    </section>      
+  </div>
+       <script>
+  function validate()
+  {
+    var fn = document.getElementById('fnm').value;
+      if(fn == '')
+    {
+      alert("Please Enter Number Makeup Over Done");
+      return false;
+    }
+    var pass = document.getElementById('pass').value;
+      if(pass == '')
+    {
+      alert("Please Enter Number Procedure");
+      return false;
+    }
+    var hap = document.getElementById('hap').value;
+      if(hap == '')
+    {
+      alert("Please Enter Number Happy Client");
+      return false;
+    }
+     var sk = document.getElementById('sk').value;
+      if(sk == '')
+    {
+      alert("Please Enter Number Skin Treatment");
+      return false;
+    }
+     alert("Form Submitted Successfully!");
+    return true;
+  }
+  function onlyNumberKey(evt)
+    {
+      return /^\d*?\d*$/.test(evt.target.value+evt.key);
+    } 
+</script> 
+
+    </section>
+    <!-- /.content -->
+ 
+  <!-- /.content-wrapper -->
+  {% include 'parlour/footer.html' %}

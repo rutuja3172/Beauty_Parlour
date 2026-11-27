@@ -1,0 +1,206 @@
+{% load static %}
+{% include 'frontend/header.html' %}
+
+    <section class="ftco-section">
+    	<div class="container">
+        {% if homepage_forms %}
+        <div class="row">
+          {% for homepage_form in homepage_forms %}
+          {% if homepage_form.Backgraund_image %}
+          <div class="col-md-4 ftco-animate">
+            <div class="media d-block text-center block-6 services">
+              <img src="{{ homepage_form.Backgraund_image.url }}" alt="{{ homepage_form.First_Heading }}" class="img-fluid mb-3" style="width: 100%; height: 220px; object-fit: cover;">
+              <div class="icon d-flex mb-3">
+                {% if forloop.counter == 1 %}
+                <span class="flaticon-facial-treatment"></span>
+                {% elif forloop.counter == 2 %}
+                <span class="flaticon-cosmetics"></span>
+                {% else %}
+                <span class="flaticon-curl"></span>
+                {% endif %}
+              </div>
+              <div class="media-body">
+                <h3 class="heading">{{ homepage_form.First_Heading }}</h3>
+                <p>{{ homepage_form.description }}</p>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% if homepage_form.Second_Heading %}
+          <div class="col-md-4 ftco-animate">
+            <div class="media d-block text-center block-6 services">
+              {% if homepage_form.Second_Backgraund_image %}
+              <img src="{{ homepage_form.Second_Backgraund_image.url }}" alt="{{ homepage_form.Second_Heading }}" class="img-fluid mb-3" style="width: 100%; height: 220px; object-fit: cover;">
+              {% endif %}
+              <div class="icon d-flex mb-3"><span class="flaticon-cosmetics"></span></div>
+              <div class="media-body">
+                <h3 class="heading">{{ homepage_form.Second_Heading }}</h3>
+                <p>{{ homepage_form.description }}</p>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% else %}
+          <div class="col-12 text-center">
+            <p>No homepage content has been added yet.</p>
+          </div>
+        {% endif %}
+    	</div>
+    </section>
+
+		<section class="ftco-section ftco-discount img" data-background="{% static 'frontend/image/home10.jpg' %}">
+			<div class="overlay"></div>
+			<div class="container">
+				<div class="row justify-content-end">
+					<div class="col-md-5 discount ftco-animate">
+						<h3>Save up to 25% Off</h3>
+						<h2 class="mb-4">Student Discount</h2>
+						<p class="mb-4">Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.</p>
+						<p><a href="#" class="btn btn-white btn-outline-white px-4 py-3">Book Now</a></p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+    <section class="ftco-partner bg-light">
+    	<div class="container">
+    		<div class="row partner justify-content-center">
+    			<div class="col-md-10">
+	        </div>
+        </div>
+    	</div>
+    </section>
+
+		<section class="ftco-section ftco-counter img" id="section-counter" data-background="{% static 'frontend/image/make.jpg' %}">
+			<div class="overlay"></div>
+      <div class="container">
+        {% if site_stats_records %}
+        <div class="{% if site_stats_records|length > 1 %}owl-carousel static-records-carousel{% endif %}">
+          {% for stats in site_stats_records %}
+          <div class="static-record-slide">
+            <div class="row justify-content-center">
+            	<div class="col-md-10">
+            		<div class="row">
+    		          <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+    		            <div class="block-18 text-center">
+    		              <div class="text">
+    		              	<div class="icon"><span class="flaticon-flower"></span></div>
+    		              	<span>Makeup Over Done</span>
+    		                <strong class="number" data-number="{{ stats.makeupOverDone }}">0</strong>
+    		              </div>
+    		            </div>
+    		          </div>
+    		          <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+    		            <div class="block-18 text-center">
+    		              <div class="text">
+    		              	<div class="icon"><span class="flaticon-flower"></span></div>
+    		              	<span>Procedure</span>
+    		                <strong class="number" data-number="{{ stats.procedure }}">0</strong>
+    		              </div>
+    		            </div>
+    		          </div>
+    		          <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+    		            <div class="block-18 text-center">
+    		              <div class="text">
+    		              	<div class="icon"><span class="flaticon-flower"></span></div>
+    		              	<span>Happy Client</span>
+    		                <strong class="number" data-number="{{ stats.happyClient }}">0</strong>
+    		              </div>
+    		            </div>
+    		          </div>
+    		          <div class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate">
+    		            <div class="block-18 text-center">
+    		              <div class="text">
+    		              	<div class="icon"><span class="flaticon-flower"></span></div>
+    		              	<span>Skin Treatment</span>
+    		                <strong class="number" data-number="{{ stats.skinTreatment }}">0</strong>
+    		              </div>
+    		            </div>
+    		          </div>
+    		        </div>
+    		      </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="ftco-section">
+      <div class="container">
+        <div class="row justify-content-center mb-1 pb-2">
+    
+        </div>
+      </div>
+    </section>
+    <section class="ftco-section ftco-appointment" id="appointment">
+			<div class="overlay" style="background-color: #000;"></div>
+    	<div class="container">
+    		<div class="row d-md-flex align-items-center">
+    			<div class="col-md-2"></div>
+	    		<div class="col-md-4 d-flex align-self-stretch ftco-animate">
+	    			<div class="appointment-info text-center p-5">
+	    				{% if contact_info %}
+	    				<div class="mb-4">
+	    					<h3 class="mb-3">Address</h3>
+		    				<p>{{ contact_info.Address }}</p>
+	    				</div>
+	    				<div class="mb-4">
+		    				<h3 class="mb-3">Phone</h3>
+		    				<p class="day"><strong>{{ contact_info.mobileNumber }}</strong></p>
+	    				</div>
+	    				{% endif %}
+	    				<div>
+		    				<h3 class="mb-3">Opening Hours</h3>
+		    				<p class="day"><strong>Monday - Saturday</strong></p>
+		    				<span>08:00am - 09:00pm</span>
+	    				</div>
+	    			</div>
+	    		</div>
+	    		<div class="col-md-6 appointment pl-md-5 ftco-animate">
+	    			<h3 class="mb-3">Appointments</h3>
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-success" role="alert">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+            {% for error in appointment_errors %}
+              <div class="alert alert-danger" role="alert">{{ error }}</div>
+            {% endfor %}
+	    			<form action="{% url 'frontend:appointment_submit' %}" method="post" class="appointment-form">
+              {% csrf_token %}
+	            <div class="row form-group d-flex">
+	            	<div class="col-md-6">
+	            		<input type="text" name="first_name" class="form-control" placeholder="First Name" value="{{ appointment_data.first_name }}" maxlength="100" required>
+	            	</div>
+	            	<div class="col-md-6">
+	            		<input type="text" name="last_name" class="form-control" placeholder="Last Name" value="{{ appointment_data.last_name }}" maxlength="100" required>
+	            	</div>
+	            </div>
+	            <div class="row form-group d-flex">
+	            	<div class="col-md-6">
+	            		<div class="input-wrap">
+		            		<div class="icon"><span class="ion-md-calendar"></span></div>
+		            		<input type="text" name="appointment_date" id="appointment_date" class="form-control" placeholder="Date (MM/DD/YYYY)" value="{{ appointment_data.appointment_date }}" required>
+	            		</div>
+	            	</div>
+	            	<div class="col-md-6">
+	            		<input type="tel" name="phone" class="form-control" placeholder="Phone" value="{{ appointment_data.phone }}" maxlength="10" required>
+	            	</div>
+	            </div>
+	            <div class="form-group">
+	              <textarea name="message" id="appointment_message" cols="30" rows="3" class="form-control" placeholder="Message" required>{{ appointment_data.message }}</textarea>
+	            </div>
+	            <div class="form-group">
+	              <input type="submit" value="Order" class="btn btn-white btn-outline-white py-3 px-4">
+	            </div>
+	          </form>
+	    		</div>    			
+    		</div>
+    	</div>
+    </section>
+
+    {% include 'frontend/footer.html' %}

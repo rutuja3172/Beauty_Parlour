@@ -1,0 +1,122 @@
+{% load static %}
+{% include 'parlour/header.html' %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>About List</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+              <li class="breadcrumb-item active">About</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header d-flex align-items-center">
+                  <h3 class="card-title m-0">About List</h3>
+                
+                  <a href="{% url 'aboutpage' %}" class="btn btn-primary ml-auto">Add</a>
+                </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped table-sm about-list-table">
+                  <colgroup>
+                    <col>
+                    <col>
+                    <col>
+                    <col>
+                    <col>
+                  </colgroup>
+                  <thead>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Backgraund Image</th>
+                    <th>Heading</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    {% for about in aboutpage %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                      {% if about.Backgraund_image %}
+                        <img class="about-list-image" src="{{ about.Backgraund_image.url }}" alt="Background Image">
+                      {% endif %}
+                    </td>
+                    <td>{{ about.Heading }}</td>
+                    <td class="about-description">{{ about.description }}</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" href="{% url 'aboutpageupdate' about.id %}" aria-label="Update {{ about.Heading }}"><i class="fas fa-pencil-alt"></i></a>
+                        <form method="post" action="{% url 'aboutpagedelete' about.id %}" class="d-inline">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-danger btn-sm" aria-label="Delete {{ about.Heading }}"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </td>
+                  </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="5" class="text-center">No About page records found.</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                    <th>Sr. No.</th>
+                    <th>Backgraund Image</th>
+                    <th>Heading</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                  </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  {% if messages %}
+    <div class="position-fixed flash-message-container">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show flash-toast" role="status" aria-live="polite">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <script src="{% static 'parlour/js/custom.js' %}?v=20261021"></script>
+  {% include 'parlour/footer.html' %}

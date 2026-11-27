@@ -1,0 +1,105 @@
+{% include 'parlour/header.html' %}
+
+<div class="content-wrapper">
+  <section class="content-header">
+    <div class="container-fluid">
+      <h1>Service Page</h1>
+    </div>
+  </section>
+
+  <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+  <section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">Service Update</h3>
+            </div>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="servicecpageImage">Backgraund Image:</label>
+                  {% if service.Backgraund_image %}
+                    <div class="mb-2">
+                      <img src="{{ service.Backgraund_image.url }}" alt="Current service image"
+                           style="width: 100px; height: 100px; object-fit: cover;">
+                    </div>
+                  {% endif %}
+                  <input type="file" name="servicecpageImage" id="servicecpageImage"
+                         class="form-control-file" accept="image/*">
+                  <small class="form-text text-muted">Leave empty to keep the current image.</small>
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageHeading">First Heading:</label>
+                  <input type="text" name="servicecpageHeading" id="servicecpageHeading"
+                         class="form-control" value="{{ service.First_Heading }}" required>
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageSecondImage">Second Backgraund Image:</label>
+                  {% if service.Second_Backgraund_image %}
+                    <div class="mb-2">
+                      <img src="{{ service.Second_Backgraund_image.url }}" alt="Current second service image"
+                           style="width: 100px; height: 100px; object-fit: cover;">
+                    </div>
+                  {% endif %}
+                  <input type="file" name="servicecpageSecondImage" id="servicecpageSecondImage"
+                         class="form-control-file" accept="image/*">
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageSecondHeading">Second Heading:</label>
+                  <input type="text" name="servicecpageSecondHeading" id="servicecpageSecondHeading"
+                         class="form-control" value="{{ service.Second_Heading }}">
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageThirdImage">Third Backgraund Image:</label>
+                  {% if service.Third_Backgraund_image %}
+                    <div class="mb-2">
+                      <img src="{{ service.Third_Backgraund_image.url }}" alt="Current third service image"
+                           style="width: 100px; height: 100px; object-fit: cover;">
+                    </div>
+                  {% endif %}
+                  <input type="file" name="servicecpageThirdImage" id="servicecpageThirdImage"
+                         class="form-control-file" accept="image/*">
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageThirdHeading">Third Heading:</label>
+                  <input type="text" name="servicecpageThirdHeading" id="servicecpageThirdHeading"
+                         class="form-control" value="{{ service.Third_Heading }}">
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageDescription">First Service Description:</label>
+                  <textarea name="servicecpageDescription" id="servicecpageDescription"
+                            class="form-control" required>{{ service.description }}</textarea>
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageSecondDescription">Second Service Description:</label>
+                  <textarea name="servicecpageSecondDescription" id="servicecpageSecondDescription"
+                            class="form-control">{{ service.Seconddescription }}</textarea>
+                </div>
+                <div class="form-group">
+                  <label for="servicecpageThirdDescription">Third Service Description:</label>
+                  <textarea name="servicecpageThirdDescription" id="servicecpageThirdDescription"
+                            class="form-control">{{ service.Thirddescription }}</textarea>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Update</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% include 'parlour/footer.html' %}

@@ -1,0 +1,147 @@
+{% include 'parlour/header.html' %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Home Page</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Add info</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+             <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% if homepage_count >= homepage_limit %}
+                  <div class="card-body pb-0">
+                    <div class="alert alert-info" role="status">
+                      You already have {{ homepage_count }} homepage records. Delete an existing record before adding another.
+                    </div>
+                  </div>
+                {% endif %}
+                <div class="card-body">
+                    <div class="form-group">
+                      <label>Background Image:</label>
+                      <div class="input-group">
+                          <div class="custom-file">
+                              <input type="file" class="custom-file-input" id="img" name="homepageImage">
+                              <label class="custom-file-label" for="img"> Choose file</label>
+                          </div>
+                      </div>
+                    </div>
+
+                  <div class="form-group">
+                    <label for="homepageHeading">First Heading:</label>
+                    <input type="text" name="homepageHeading" class="form-control" id="homepageHeading" placeholder="Enter First Heading">
+                  </div>
+
+                   <!-- <div class="form-group">
+                        <label for="homepageSecondImage">Second Background Image:</label>
+                        <div class="input-group">
+                            <div class="custom-file">
+                                <input type="file" name="homepageSecondImage" class="custom-file-input" id="homepageSecondImage">
+                                <label class="custom-file-label" for="homepageSecondImage">Choose file</label>
+                            </div>
+                        </div>
+                    </div> -->
+
+                      <!-- <div class="form-group">
+                          <label for="homepageSecondHeading">Second Heading:</label>
+                          <input type="text" name="homepageSecondHeading" class="form-control" id="homepageSecondHeading" placeholder="Enter Second Heading">
+                      </div> -->
+
+                      <div class="form-group">
+                        <label for="homepageDescription">Paragraph:</label>
+                          <textarea id="homepageDescription" name="homepageDescription" class="form-control" placeholder="Enter Paragraph"></textarea>
+                      </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary" {% if homepage_count >= homepage_limit %}disabled{% endif %}>
+                        Submit
+                    </button>
+                </div>
+              </form>
+            </div>
+          </div>
+            <!--/.col (left) -->
+            <!-- right column -->
+            <div class="col-md-6">
+              <div class="form-group">
+                </div>
+            </div>
+              
+        </div>
+      </div>
+    </section>      
+  </div>
+        
+<script>
+function validate() {
+
+    var bgi = document.getElementById('img');
+    if (!bgi || bgi.files.length === 0) {
+        alert("Please Select Background Image");
+        return false;
+    }
+
+    var heading = document.getElementById('homepageHeading');
+    if (!heading || heading.value.trim() === '') {
+        alert("Please Enter First Heading");
+        return false;
+    }
+
+    // var secondImage = document.getElementById('homepageSecondImage');
+    // if (secondImage && secondImage.files.length === 0) {
+    //     // optional second image, so no validation required
+    // }
+
+    // var secondHeading = document.getElementById('homepageSecondHeading');
+    // if (secondHeading && secondHeading.value.trim() === '') {
+    //     // optional second heading, so no validation required
+    // }
+
+    var description = document.getElementById('homepageDescription');
+    if (!description || description.value.trim() === '') {
+        alert("Please Enter Paragraph");
+        return false;
+    }
+
+    alert("Form Submitted Successfully!");
+    return true;
+}
+</script>
+    
+   
+ {% include 'parlour/footer.html' %}

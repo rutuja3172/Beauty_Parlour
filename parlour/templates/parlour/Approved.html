@@ -1,0 +1,90 @@
+{% include 'parlour/header.html' %}
+
+<div class="content-wrapper">
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Approved Users</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+            <li class="breadcrumb-item active">Approved Users</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+  <section class="content">
+    <div class="container-fluid">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Approved registrations</h3>
+        </div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Address</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for registration in registrations %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ registration.userName }}</td>
+                <td>{{ registration.emailAddress }}</td>
+                <td>{{ registration.mobileNumber }}</td>
+                <td>{{ registration.subject }}</td>
+                <td>{{ registration.homeAddress }}</td>
+                <td class="text-nowrap">
+                  <form method="post" action="{% url 'registrationstatus' registration.id %}" class="d-inline-block">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="rejected">
+                    <button type="submit" class="btn btn-danger btn-sm" aria-label="Reject {{ registration.userName }}">
+                      <i class="fas fa-thumbs-down"></i> 
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="text-center">No approved registrations found.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Address</th>
+                <th>Action</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% include 'parlour/footer.html' %}

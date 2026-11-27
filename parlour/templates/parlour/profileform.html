@@ -1,0 +1,196 @@
+{% load static %}
+{% include 'parlour/header.html' %}
+
+    <section class="ftco-section">
+    	<div class="container">
+    		<div class="row">
+          {% for homepage_form in homepage_forms %}
+          {% if homepage_form.Backgraund_image %}
+          <div class="col-md-4 ftco-animate">
+            <div class="media d-block text-center block-6 services">
+              <img src="{{ homepage_form.Backgraund_image.url }}" alt="{{ homepage_form.First_Heading }}" class="img-fluid mb-3" style="width: 100%; height: 220px; object-fit: cover;">
+              <div class="icon d-flex mb-3"><span class="flaticon-facial-treatment"></span></div>
+              <div class="media-body">
+                <h3 class="heading">{{ homepage_form.First_Heading }}</h3>
+                <p>{{ homepage_form.description }}</p>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% if homepage_form.Second_Heading %}
+          <div class="col-md-4 ftco-animate">
+            <div class="media d-block text-center block-6 services">
+              {% if homepage_form.Second_Backgraund_image %}
+              <img src="{{ homepage_form.Second_Backgraund_image.url }}" alt="{{ homepage_form.Second_Heading }}" class="img-fluid mb-3" style="width: 100%; height: 220px; object-fit: cover;">
+              {% endif %}
+              <div class="icon d-flex mb-3"><span class="flaticon-cosmetics"></span></div>
+              <div class="media-body">
+                <h3 class="heading">{{ homepage_form.Second_Heading }}</h3>
+                <p>{{ homepage_form.description }}</p>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% empty %}
+          <div class="col-12 text-center">
+            <p>No homepage content has been added yet.</p>
+          </div>
+          {% endfor %}
+        </div>
+    	</div>
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Profile Page</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Profile Add imfo</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form onsubmit=" return validate()">
+                <div class="card-body">
+                  <div class="form-group">
+                    <label for="exampleInputFile">Image:</label>
+                      <div class="input-group">
+                        <div class="custom-file">
+                          <input type="file" name="bg" class="custom-file-input" id="bg">
+                          <label class="custom-file-label" for="bg">Choose file</label>
+                        </div>
+                      </div>
+                  </div> 
+                  <div class="form-group">
+                    <label for="exampleInput">Admin Name:</label>
+                    <input type="text" class="form-control" id="add" name="add" placeholder="Enter Admin Name" onkeypress="return/[a-zA-Z ]/.test(event.key)">
+                    <!-- <input type="text" name="pass" class="form-control" id="pass" placeholder="Enter Name"> -->
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Phone Number:</label>
+                    <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                    <input type="text" name="ph" class="form-control" id="ph" placeholder="Enter Phone" onkeypress="return/[0-9]/.test(event.key)">
+                  </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Email Address:</label>
+                    <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                    <input type="text" name="eml" class="form-control" id="eml" placeholder="Enter Email">
+                  </div>     
+                  <div class="form-group">
+                    <label>Address:</label>
+                    <textarea id="mess" name="mess" class="form-control"placeholder="Enter Address "></textarea>
+                  </div>    
+                  <div class="form-group">
+                        <label for="exampleInputEmail1">Password:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                      <input type="password" name="ne" class="form-control" id="ne" placeholder="Enter New Password">
+                    </div>     
+                </div>
+                <!-- /.card-body -->
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div> 
+      </div>
+    </section>      
+  </div>
+  <script>
+  function validate()
+  {
+     var bg = document.getElementById("bg");
+
+    if (bg.files.length == 0) {
+        alert("Please Select Image");
+        return false;
+    }
+
+     var add = document.getElementById('add').value;
+      if(add == '')
+    {
+      alert("Please Enter Admin Name");
+      return false;
+    }
+    var ph = document.getElementById('ph').value;
+      if(ph == '')
+    {
+      alert("Please Enter Phone Number");
+      return false;
+    }
+    if (ph!='')
+    {
+    if(ph.length != 10)
+    {
+      alert("Please Enter 10 Digit Number");
+      return false;
+    }
+    }
+     var eml = document.getElementById('eml').value;
+      if(eml == '')
+    {
+      alert("Please Enter Email");
+      return false;
+    }
+     if(eml.indexOf('@') == -1 || eml.indexOf('.') == -1)
+    {
+        alert("Please Enter Valid Email");
+        return false;
+    }
+   var mess = document.getElementById("mess").value.trim();
+
+    if (mess == "") {
+        alert("Please Enter address");
+        return false;
+    }
+    var ne = document.getElementById('ne').value;
+
+    if(ne == '')
+    {
+      alert("Please Enter Password");
+      return false;
+    }
+
+     alert("Form Submitted Successfully!");
+    return true;
+    }
+    function onlyNumberKey(evt)
+    {
+      return /^\d*?\d*$/.test(evt.target.value+evt.key);
+    } 
+  </script>       
+
+    
+  <!-- /.content-wrapper -->
+{% include 'parlour/footer.html' %}

@@ -1,0 +1,55 @@
+.about-list-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.about-list-table th,
+.about-list-table td {
+  padding: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.about-list-table th:nth-child(1),
+.about-list-table td:nth-child(1) {
+  width: 6%;
+}
+
+.about-list-table th:nth-child(2),
+.about-list-table td:nth-child(2) {
+  width: 12%;
+}
+
+.about-list-table th:nth-child(3),
+.about-list-table td:nth-child(3) {
+  width: 16%;
+}
+
+.about-list-table th:nth-child(4),
+.about-list-table td:nth-child(4) {
+  width: 56%;
+}
+
+.about-list-table th:nth-child(5),
+.about-list-table td:nth-child(5) {
+  width: 10%;
+}
+
+.about-list-table .about-list-image {
+  width: 70px;
+  height: 55px;
+  object-fit: cover;
+}
+
+.about-list-table .about-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.flash-message-container {
+  top: 1rem;
+  right: 1rem;
+  z-index: 1080;
+  width: min(360px, calc(100% - 2rem));
+}

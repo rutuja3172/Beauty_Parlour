@@ -1,0 +1,133 @@
+{% include 'parlour/header.html' %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Contact Page</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Contact Add info</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% if contact_count >= contact_limit %}
+                  <div class="card-body pb-0">
+                    <div class="alert alert-info" role="status">
+                      You already have {{ contact_count }} contact records. Delete an existing record before adding another.
+                    </div>
+                  </div>
+                {% endif %}
+                <div class="card-body">
+                    <!-- <div class="form-group">
+                        <label for="exampleInputFile">logo img:</label>
+                        <div class="input-group">
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" id="exampleInputFile">
+                                <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                            </div>
+                        </div>
+                    </div> -->
+
+                   <!-- <div class="form-group">
+                      <label for="exampleInputFile">logo img:</label>
+                        <div class="input-group">
+                          <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="exampleInputFile">
+                            <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                          </div>
+                        </div>
+                    </div> -->
+                    <!-- <div class="form-group">
+                        <label for="exampleInputEmail1">Headding</label> -->
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Headding" pattern="[a-zA-Z ]+" required> -->
+                         <!-- <input type="text" id="name"class="form-control"placeholder="Enter Headding"> -->
+                         <!-- <input type="text" name="fnm" class="form-control" id="fnm" placeholder="Enter Headding">
+                      </div> -->
+                    <!-- <div class="form-group">
+                        <label>Paragraph:</label>
+                      <div class="form-group">
+                        <textarea id="mess" name="mess" class="form-control"placeholder="Enter Paragraph"></textarea>
+                      </div>
+                    </div>   -->
+
+                     <div class="form-group">
+                        <label>Address:</label>
+                        <textarea id="add" name="Address" class="form-control" placeholder="Enter Address">{{ contact_data.Address }}</textarea>
+                    </div>  
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Phone:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                      <input type="text" name="mobileNumber" class="form-control" id="ph" placeholder="Enter Phone" value="{{ contact_data.mobileNumber }}" onkeypress="return onlyNumberKey(event)">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Email:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                      <input type="email" name="emailAddress" class="form-control" id="eml" placeholder="Enter Email" value="{{ contact_data.emailAddress }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Website:</label>
+                        <!-- <input type="text" class="form-control" id="exampleInputEmail1" placeholder="Enter Hedding" pattern="[a-zA-Z ]+" required> -->
+                      <input type="url" name="Website" class="form-control" id="web" placeholder="Enter Website" value="{{ contact_data.Website }}">
+                    </div> 
+
+                  
+                
+                </div>
+                <!-- /.card-body -->
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary" {% if contact_count >= contact_limit %}disabled{% endif %}>Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+            <!--/.col (left) -->
+            <!-- right column -->
+            <div class="col-md-6">
+              <div class="form-group">
+                </div>
+            </div>
+              
+        </div>
+           
+      </div>
+    </section>      
+  </div>
+        
+
+    </section>
+    <!-- /.content -->
+ 
+  <!-- /.content-wrapper -->
+ {% include 'parlour/footer.html' %}

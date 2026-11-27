@@ -1,0 +1,67 @@
+{% include 'parlour/header.html' %}
+
+<div class="content-wrapper">
+  <section class="content-header">
+    <div class="container-fluid">
+      <h1>Profile Update</h1>
+    </div>
+  </section>
+
+  <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+  <section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">Update profile information</h3>
+            </div>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="card-body">
+                {% if admin.image %}
+                <div class="form-group">
+                  <label>Current image:</label>
+                  <div><img src="{{ admin.image.url }}" alt="Profile image" style="max-width: 160px; max-height: 160px;"></div>
+                </div>
+                {% endif %}
+                <div class="form-group">
+                  <label for="image">Profile image:</label>
+                  <input type="file" name="image" id="image" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif">
+                </div>
+                <div class="form-group">
+                  <label for="parlourName">Parlour name:</label>
+                  <input type="text" name="parlourName" id="parlourName" class="form-control" value="{{ admin.ParlourName }}" required>
+                </div>
+                <div class="form-group">
+                  <label for="adminName">Admin name:</label>
+                  <input type="text" name="adminName" id="adminName" class="form-control" value="{{ admin.adminName }}" required>
+                </div>
+                <div class="form-group">
+                  <label for="emailAddress">Email address:</label>
+                  <input type="email" name="emailAddress" id="emailAddress" class="form-control" value="{{ admin.emailAddress }}" required>
+                </div>
+                <div class="form-group">
+                  <label for="mobileNumber">Phone number:</label>
+                  <input type="text" name="mobileNumber" id="mobileNumber" class="form-control" value="{{ admin.mobileNumber }}" required>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Update</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% include 'parlour/footer.html' %}

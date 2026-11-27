@@ -1,0 +1,129 @@
+{% include 'parlour/header.html' %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Static Page</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Static Add Info</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form method="POST" action="{% url 'staticadd' %}">
+                {% csrf_token %}
+                {% if static_count >= static_limit %}
+                  <div class="card-body pb-0">
+                    <div class="alert alert-info" role="status">
+                      You already have {{ static_count }} static records. Delete an existing record before adding another.
+                    </div>
+                  </div>
+                {% endif %}
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="makeupOverDone">Makeup Over Done:</label>
+                        <input type="number" name="makeupOverDone" class="form-control" id="makeupOverDone" placeholder="Enter Number Makeup Over Done" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="procedure">Procedure:</label>
+                        <input type="number" name="procedure" class="form-control" id="procedure" placeholder="Enter Number Procedure" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="happyClient">Happy Client:</label>
+                        <input type="number" name="happyClient" class="form-control" id="happyClient" placeholder="Enter Number Happy Client" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="skinTreatment">Skin Treatment:</label>
+                        <input type="number" name="skinTreatment" class="form-control" id="skinTreatment" placeholder="Enter Number Skin Treatment" required>
+                      </div>
+            </div>
+                <!-- /.card-body -->
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary" {% if static_count >= static_limit %}disabled{% endif %}>Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+            <!--/.col (left) -->
+            <!-- right column -->
+            <div class="col-md-6">
+              <div class="form-group">
+                </div>
+            </div>
+              
+        </div>
+           
+      </div>
+    </section>      
+  </div>
+       <script>
+  function validate()
+  {
+    var fn = document.getElementById('fnm').value;
+      if(fn == '')
+    {
+      alert("Please Enter Number Makeup Over Done");
+      return false;
+    }
+    var pass = document.getElementById('pass').value;
+      if(pass == '')
+    {
+      alert("Please Enter Number Procedure");
+      return false;
+    }
+    var hap = document.getElementById('hap').value;
+      if(hap == '')
+    {
+      alert("Please Enter Number Happy Client");
+      return false;
+    }
+     var sk = document.getElementById('sk').value;
+      if(sk == '')
+    {
+      alert("Please Enter Number Skin Treatment");
+      return false;
+    }
+     alert("Form Submitted Successfully!");
+    return true;
+  }
+  function onlyNumberKey(evt)
+    {
+      return /^\d*?\d*$/.test(evt.target.value+evt.key);
+    } 
+</script> 
+
+    </section>
+    <!-- /.content -->
+ 
+  <!-- /.content-wrapper -->
+ {% include 'parlour/footer.html' %}

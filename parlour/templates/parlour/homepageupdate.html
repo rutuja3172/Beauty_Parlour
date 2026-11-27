@@ -1,0 +1,107 @@
+{% include 'parlour/header.html' %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Home Page</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Add</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-6">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Home Update</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+             <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="card-body">
+                    <div class="form-group">
+                      <label for="homepageImage">Background Image:</label>
+                      {% if homepage.Backgraund_image %}
+                        <div class="mb-2"><img src="{{ homepage.Backgraund_image.url }}" alt="Current background image" style="max-width: 160px; max-height: 100px;"></div>
+                      {% endif %}
+                      <div class="input-group">
+                          <div class="custom-file">
+                              <input type="file" class="custom-file-input" id="homepageImage" name="homepageImage" accept="image/*">
+                              <label class="custom-file-label" for="homepageImage">Choose a replacement (optional)</label>
+                          </div>
+                      </div>
+                    </div> 
+
+                  <div class="form-group">
+                    <label for="homepageHeading">First Heading:</label>
+                    <input type="text" name="homepageHeading" class="form-control" id="homepageHeading" value="{{ homepage.First_Heading }}" required>
+                  </div>
+                   <!-- <div class="form-group">
+                        <label for="homepageSecondImage">Second Background Image:</label>
+                        {% if homepage.Second_Backgraund_image %}
+                          <div class="mb-2"><img src="{{ homepage.Second_Backgraund_image.url }}" alt="Current second background image" style="max-width: 160px; max-height: 100px;"></div>
+                        {% endif %}
+                        <div class="input-group">
+                            <div class="custom-file">
+                                <input type="file" name="homepageSecondImage" class="custom-file-input" id="homepageSecondImage" accept="image/*">
+                                <label class="custom-file-label" for="homepageSecondImage">Choose a replacement (optional)</label>
+                            </div>
+                        </div>
+                    </div>  -->
+
+                      <!-- <div class="form-group">
+                          <label for="homepageSecondHeading">Second Heading:</label>
+                          <input type="text" name="homepageSecondHeading" class="form-control" id="homepageSecondHeading" value="{{ homepage.Second_Heading|default_if_none:'' }}">
+                      </div> -->
+
+                      <div class="form-group">
+                        <label for="homepageDescription">Paragraph:</label>
+                          <textarea id="homepageDescription" name="homepageDescription" class="form-control" required>{{ homepage.description }}</textarea>
+                      </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-primary">
+                       Update
+                    </button>
+                </div>
+              </form>
+            </div>
+          </div>
+            <!--/.col (left) -->
+            <!-- right column -->
+            <div class="col-md-6">
+              <div class="form-group">
+                </div>
+            </div>
+              
+        </div>
+      </div>
+    </section>      
+  </div>
+        
+ {% include 'parlour/footer.html' %}

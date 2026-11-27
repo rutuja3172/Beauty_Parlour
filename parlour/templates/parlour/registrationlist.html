@@ -1,0 +1,135 @@
+{% include 'parlour/header.html' %}
+
+<div class="content-wrapper">
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>
+            {% if selected_status == "approved" %}
+              Approved Users
+            {% elif selected_status == "rejected" %}
+              Rejected Users
+            {% elif selected_status == "pending" %}
+              Pending Registrations
+            {% else %}
+              Registration List
+            {% endif %}
+          </h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+            <li class="breadcrumb-item active">
+              {% if selected_status == "approved" %}Approved Users
+              {% elif selected_status == "rejected" %}Rejected Users
+              {% elif selected_status == "pending" %}Pending Registrations
+              {% else %}Registration List{% endif %}
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="flash-messages" style="display: none;">
+    {% if messages %}
+        {% for message in messages %}
+            <span data-category="{{ message.tags }}">{{ message }}</span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+  <section class="content">
+    <div class="container-fluid">
+      <div id="flash-messages" style="display: none;">
+        {% if messages %}
+            {% for message in messages %}
+                <span data-category="{{ message.tags }}">{{ message }}</span>
+            {% endfor %}
+        {% endif %}
+      </div>  
+
+      <div class="card">
+        <div class="card-header d-flex align-items-center">
+          <h3 class="card-title m-0">
+            {% if selected_status == "approved" %}Approved Users
+            {% elif selected_status == "rejected" %}Rejected Users
+            {% elif selected_status == "pending" %}Pending Registrations
+            {% else %}Customer registrations{% endif %}
+          </h3>
+          <form method="get" class="ml-auto d-flex">
+            <select name="status" class="form-control">
+              <option value="" {% if not selected_status %}selected{% endif %}>All registrations</option>
+              <option value="pending" {% if selected_status == "pending" %}selected{% endif %}>Pending</option>
+              <option value="approved" {% if selected_status == "approved" %}selected{% endif %}>Approved</option>
+              <option value="rejected" {% if selected_status == "rejected" %}selected{% endif %}>Rejected</option>
+            </select>
+            <button type="submit" class="btn btn-primary ml-2">Show</button>
+          </form>
+        </div>
+        <div class="card-body table-responsive">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for registration in registrations %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ registration.userName }}</td>
+                <td>{{ registration.emailAddress }}</td>
+                <td>{{ registration.mobileNumber }}</td>
+                <td>{{ registration.subject }}</td>
+                <td>{{ registration.homeAddress }}</td>
+                <td>{{ registration.get_status_display }}</td>
+                <td class="text-nowrap">
+                  <form method="post" action="{% url 'registrationstatus' registration.id %}" class="d-inline-block mr-1">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="approved">
+                    <button type="submit" class="btn btn-success btn-sm" aria-label="Approve {{ registration.userName }}">
+                      <i class="fas fa-thumbs-up"></i> 
+                    </button>
+                  </form>
+                  <form method="post" action="{% url 'registrationstatus' registration.id %}" class="d-inline-block">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="rejected">
+                    <button type="submit" class="btn btn-danger btn-sm" aria-label="Reject {{ registration.userName }}">
+                      <i class="fas fa-thumbs-down"></i> 
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="8" class="text-center">No registrations found.</td></tr>
+              {% endfor %}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% include 'parlour/footer.html' %}
